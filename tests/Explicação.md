@@ -205,46 +205,6 @@ Byte:  0    1    2    3    4    5    6    7    8    9   10   11
 
 ---
 
-## API Pública
-
-### Inicialização e Limpeza
-```c
-void symtab_init(void);   // cria escopo global
-void symtab_free(void);   // libera toda memória
-```
-
-### Gerenciamento de Escopos
-```c
-void enter_scope(const char *name);  // entra em novo escopo (função/bloco)
-void exit_scope(void);               // sai do escopo atual
-```
-
-### Inserção de Símbolos
-```c
-// Retorna offset (>=0) em sucesso, -1 em erro (redeclaração)
-int insert_var(const char *name, Type type);
-
-// Insere parâmetro (tratado como variável no escopo da função)
-int insert_param(const char *name, Type type);
-
-// Insere função no escopo global; retorna 0 sucesso, -1 erro
-int insert_func(const char *name, Type return_type);
-```
-
-### Consulta
-```c
-// Procura símbolo em escopos ascendentes (lookup em cadeia)
-Symbol *lookup(const char *name);
-```
-
-### Debug
-```c
-void symtab_print_current(void);  // imprime escopo atual
-void symtab_print_all(void);      // imprime toda pilha de escopos
-```
-
----
-
 ## Recursos Implementados
 
 ### ✅ 1. **Detecção de Redeclaração**
