@@ -1,0 +1,8 @@
+BEGIN
+FUNCTION MAIN:
+	INT A = 1;
+	WHILE(A!=32){
+		A = A + 1;
+	}
+END
+

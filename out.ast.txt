@@ -1,0 +1,15 @@
+Program
+  Function: MAIN
+    Block
+      Declaration: INT
+        VarDecl: A
+          Number: 1
+      While
+        BinaryOp: !=
+          Identifier: A
+          Number: 32
+        Block
+          Assignment: A =
+            BinaryOp: +
+              Identifier: A
+              Number: 1

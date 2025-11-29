@@ -1,0 +1,10 @@
+func MAIN begin
+A = 1
+L0:
+t0 = A != 32
+if t0 == 0 goto L1
+t1 = A + 1
+A = t1
+goto L0
+L1:
+func MAIN end
